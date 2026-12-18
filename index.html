@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f2f6ff">
+    <meta name="description" content="ระบบแจ้งซ่อมคอมพิวเตอร์และติดตามสถานะสำหรับโรงเรียน">
+    <title>แจ้งซ่อมคอมพิวเตอร์ | PC Care</title>
+    <style>
+        :root {
+            --ink: #172650;
+            --muted: #7887a5;
+            --blue: #2768f2;
+            --line: #e5ecfb;
+            --shadow: 0 14px 38px #3563a919, 0 2px 7px #244a8c0c
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: var(--ink);
+            font-family: "Cordia New", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+            background: radial-gradient(ellipse 38rem 24rem at 0 8%, #cedfffaa, transparent 72%), radial-gradient(ellipse 34rem 25rem at 100% 38%, #d7ecffaa, transparent 70%), linear-gradient(145deg, #f6f9ff, #edf3ff 60%, #f8faff)
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            color: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none
+        }
+
+        .skip {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 30;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            transform: translateY(-150%)
+        }
+
+        .skip:focus {
+            transform: none
+        }
+
+        .shell {
+            max-width: 1536px;
+            margin: auto;
+            padding: 0 40px 40px
+        }
+
+        .top {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            gap: 28px
+        }
+
+        .brand {
+            min-width: 240px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .seal {
+            width: 47px;
+            height: 47px;
+            filter: drop-shadow(0 4px 6px #275eb51e)
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2
+        }
+
+        .caption {
+            display: block;
+            margin-top: 3px;
+            color: #7b89a4;
+            font-size: 10px;
+            letter-spacing: .3px
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 13px;
+            border-radius: 14px;
+            color: #687896;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .18s
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #e6eeff;
+            color: #2866e7
+        }
+
+        .nav .icon {
+            width: 17px;
+            height: 17px
+        }
+
+        .admin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 12px;
+            border: 1px solid #dfe8f8;
+            border-radius: 12px;
+            background: #ffffffc7;
+            color: #42618f;
+            font-size: 11px;
+            font-weight: 750
+        }
+
+        .admin-link .icon {
+            width: 16px;
+            height: 16px
+        }
+
+        .top-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .online {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 99px;
+            background: #ffffffb8;
+            color: #71809b;
+            font-size: 11px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bd83;
+            box-shadow: 0 0 0 4px #38bd8318
+        }
+
+        .avatar {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border: 1px solid white;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e6efff, #cbdcff);
+            color: #315bb0;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .hero {
+            min-height: 210px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 40px;
+            margin: 4px 0 23px;
+            border-radius: 30px;
+            color: white;
+            background: linear-gradient(110deg, #153e91, #2167d9 54%, #43b6e8);
+            box-shadow: 0 15px 34px #2864c63a
+        }
+
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            border: 1px solid #ffffff22;
+            border-radius: 50%
+        }
+
+        .hero:before {
+            width: 430px;
+            height: 430px;
+            right: 14%;
+            top: -300px;
+            box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff08
+        }
+
+        .hero:after {
+            width: 220px;
+            height: 220px;
+            left: 42%;
+            bottom: -175px;
+            box-shadow: 0 0 0 25px #ffffff09
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 620px
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffffd9;
+            font-size: 12px
+        }
+
+        .glow {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8af1ff;
+            box-shadow: 0 0 12px #8af1ff
+        }
+
+        .hero h1 {
+            margin: 12px 0 5px;
+            font-size: clamp(27px, 3vw, 38px);
+            letter-spacing: -.5px
+        }
+
+        .hero p {
+            margin: 0;
+            color: #ffffffd9;
+            font-size: 14px
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 20px
+        }
+
+        .btn {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border: 0;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: transform .16s, box-shadow .16s
+        }
+
+        .btn:hover {
+            transform: translateY(-1px)
+        }
+
+        .btn .icon {
+            width: 17px;
+            height: 17px
+        }
+
+        .btn-white {
+            color: #2057bd;
+            background: #fff;
+            box-shadow: 0 6px 15px #12387525
+        }
+
+        .btn-glass {
+            color: white;
+            background: #ffffff20;
+            border: 1px solid #ffffff61
+        }
+
+        .art {
+            width: 35%;
+            min-width: 260px;
+            height: 170px;
+            position: relative;
+            align-self: flex-end;
+            margin: -8px 4px -28px 0
+        }
+
+        .orbit {
+            position: absolute;
+            width: 285px;
+            height: 116px;
+            right: 10px;
+            top: 34px;
+            border: 1px solid #80e6ff70;
+            border-radius: 50%;
+            transform: rotate(-9deg);
+            box-shadow: 0 0 25px #62d5ff30
+        }
+
+        .screen {
+            position: absolute;
+            width: 170px;
+            height: 110px;
+            right: 88px;
+            top: 15px;
+            border: 7px solid #16284d;
+            border-bottom-width: 10px;
+            border-radius: 11px;
+            background: linear-gradient(140deg, #b4f1ff, #2981f7 54%, #1b3db2);
+            box-shadow: 0 12px 25px #07183f5c;
+            transform: perspective(500px) rotateY(-12deg) rotateZ(-2deg)
+        }
+
+        .screen:before {
+            content: "";
+            position: absolute;
+            inset: 14px 22px;
+            border: 1px solid #fff7;
+            border-radius: 50%;
+            transform: rotate(-28deg)
+        }
+
+        .screen:after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -24px;
+            width: 38px;
+            height: 16px;
+            background: #47608b;
+            clip-path: polygon(35% 0, 65% 0, 74% 72%, 100% 83%, 100% 100%, 0 100%, 0 83%, 27% 72%)
+        }
+
+        .case {
+            position: absolute;
+            right: 32px;
+            top: 25px;
+            width: 52px;
+            height: 122px;
+            border: 2px solid #283c68;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #101d3b, #293d68 65%, #121d36);
+            box-shadow: 8px 11px 18px #07183f55;
+            transform: skewY(-3deg)
+        }
+
+        .fan {
+            position: absolute;
+            left: 8px;
+            width: 31px;
+            height: 31px;
+            border: 3px solid #65e9ff;
+            border-radius: 50%;
+            box-shadow: 0 0 13px #3bcaff, inset 0 0 8px #54d8ff
+        }
+
+        .fan:after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: #e8fdff
+        }
+
+        .fan.one {
+            top: 10px
+        }
+
+        .fan.two {
+            top: 46px;
+            border-color: #c19cff;
+            box-shadow: 0 0 13px #9a76ff
+        }
+
+        .fan.three {
+            top: 82px
+        }
+
+        .base-glow {
+            position: absolute;
+            right: 22px;
+            bottom: 7px;
+            width: 270px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6bd8fa99;
+            filter: blur(7px)
+        }
+
+        .art-note {
+            position: absolute;
+            right: 224px;
+            top: 106px;
+            padding: 8px 10px;
+            border: 1px solid #ffffff60;
+            border-radius: 12px;
+            background: #f2fbfff0;
+            color: #2052a2;
+            font-size: 10px;
+            font-weight: 800;
+            transform: rotate(-5deg)
+        }
+
+        .intro {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 1px 13px
+        }
+
+        .intro h2 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .intro p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .notice {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 11px;
+            background: #fff7e9;
+            color: #a56b14;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .notice .icon {
+            width: 14px;
+            height: 14px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+            margin-bottom: 18px
+        }
+
+        .stat {
+            min-height: 73px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 16px;
+            border: 1px solid #e0e9fb;
+            border-radius: 19px;
+            background: #ffffffb9;
+            box-shadow: 0 5px 16px #305baa0d
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #e8f0ff;
+            color: #3371ee
+        }
+
+        .stat-icon.amber {
+            background: #fff2de;
+            color: #e79423
+        }
+
+        .stat-icon.green {
+            background: #e4f8ef;
+            color: #23a971
+        }
+
+        .stat-icon .icon {
+            width: 20px;
+            height: 20px
+        }
+
+        .stat-label {
+            display: block;
+            color: #7181a0;
+            font-size: 10px
+        }
+
+        .stat-value {
+            font-size: 17px;
+            font-weight: 800
+        }
+
+        .stat-meta {
+            margin-left: auto;
+            color: #8290aa;
+            font-size: 9px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+            align-items: start;
+            gap: 17px
+        }
+
+        .panel {
+            min-width: 0;
+            border: 1px solid #dde7fb;
+            border-radius: 25px;
+            background: #ffffffd9;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(15px)
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 19px 21px 14px
+        }
+
+        .symbol {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(145deg, #5794ff, #2862ef);
+            box-shadow: 0 8px 15px #2d69e62e
+        }
+
+        .symbol .icon {
+            width: 21px;
+            height: 21px
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 16px
+        }
+
+        .panel-sub {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .form-body {
+            padding: 2px 21px 20px
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .field {
+            min-width: 0
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .field label,
+        .label {
+            display: block;
+            margin: 0 0 6px 1px;
+            color: #30436c;
+            font-size: 11px;
+            font-weight: 750
+        }
+
+        .req {
+            color: #ef6c7d;
+            margin-left: 2px
+        }
+
+        .control,
+        .select,
+        .area {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 12px;
+            border: 1px solid #e4eafd;
+            border-radius: 13px;
+            background: #f8faffd9;
+            color: #293d65;
+            outline: none;
+            transition: .16s
+        }
+
+        .control::placeholder,
+        .area::placeholder {
+            color: #9aa7bf
+        }
+
+        .control:focus,
+        .select:focus,
+        .area:focus,
+        .search:focus {
+            border-color: #83aaff;
+            box-shadow: 0 0 0 3px #3a76ef17;
+            background: white
+        }
+
+        .select {
+            appearance: auto;
+            color: #526588
+        }
+
+        .area {
+            min-height: 75px;
+            resize: vertical;
+            line-height: 1.5
+        }
+
+        .priority {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px
+        }
+
+        .priority label {
+            margin: 0
+        }
+
+        .priority input {
+            position: absolute;
+            opacity: 0
+        }
+
+        .priority span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            min-height: 38px;
+            padding: 7px 4px;
+            border: 1px solid #e6ebf6;
+            border-radius: 12px;
+            background: #fafbfe;
+            color: #64728e;
+            font-size: 10px;
+            cursor: pointer
+        }
+
+        .priority span:before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border: 2px solid currentColor;
+            border-radius: 50%
+        }
+
+        .priority input:checked+span {
+            border-color: #76a5ff;
+            background: #edf4ff;
+            color: #2865df
+        }
+
+        .priority input[value=soon]:checked+span {
+            border-color: #ffc978;
+            background: #fff6e6;
+            color: #ce821d
+        }
+
+        .priority input[value=urgent]:checked+span {
+            border-color: #ffaaa4;
+            background: #fff0ef;
+            color: #df4f57
+        }
+
+        .upload {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1.5px dashed #bfd0f7;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #f9fbff, #f0f5ff);
+            cursor: pointer
+        }
+
+        .upload:hover {
+            border-color: #6697ff
+        }
+
+        .upload input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0
+        }
+
+        .upload-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: white;
+            color: #3877eb;
+            box-shadow: 0 4px 10px #336aca1a
+        }
+
+        .upload-icon .icon {
+            width: 18px;
+            height: 18px
+        }
+
+        .upload-copy strong {
+            display: block;
+            color: #354e7e;
+            font-size: 10px
+        }
+
+        .upload-copy small {
+            display: block;
+            margin-top: 2px;
+            color: #8998b3;
+            font-size: 9px
+        }
+
+        .files {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 7px
+        }
+
+        .file {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 7px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: white;
+            color: #566988;
+            font-size: 9px
+        }
+
+        .file button {
+            border: 0;
+            background: none;
+            color: #8996ad;
+            font-size: 15px;
+            cursor: pointer
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px
+        }
+
+        .btn-soft {
+            color: #4c638a;
+            background: #f4f7fc;
+            border: 1px solid #e6ebf6
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(110deg, #3779f6, #3863ed);
+            box-shadow: 0 8px 15px #3567e038
+        }
+
+        .track-head {
+            flex-wrap: wrap
+        }
+
+        .track-title {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .tools {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-left: auto
+        }
+
+        .search-wrap {
+            position: relative
+        }
+
+        .search-wrap .icon {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            width: 16px;
+            height: 16px;
+            color: #8395b7
+        }
+
+        .search {
+            width: 176px;
+            min-height: 37px;
+            padding: 8px 9px 8px 32px;
+            border: 1px solid #e6ecfb;
+            border-radius: 12px;
+            background: #f8faff;
+            outline: none;
+            font-size: 10px
+        }
+
+        .filter-trigger {
+            min-height: 37px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border: 1px solid #e6ecfb;
+            border-radius: 12px;
+            background: white;
+            color: #526588;
+            font-size: 10px;
+            cursor: pointer
+        }
+
+        .filter-trigger .icon {
+            width: 14px;
+            height: 14px
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 6px;
+            overflow: auto;
+            padding: 0 18px 13px;
+            scrollbar-width: none
+        }
+
+        .filter-row::-webkit-scrollbar {
+            display: none
+        }
+
+        .filter-btn {
+            flex: none;
+            padding: 7px 10px;
+            border: 1px solid transparent;
+            border-radius: 99px;
+            background: #f2f5fb;
+            color: #7c89a5;
+            font-size: 9px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .filter-btn.active {
+            background: #e9f1ff;
+            border-color: #d5e3ff;
+            color: #2867e8
+        }
+
+        .tickets {
+            display: grid;
+            gap: 9px;
+            padding: 0 15px 14px
+        }
+
+        .ticket {
+            min-height: 95px;
+            display: grid;
+            grid-template-columns: 58px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px;
+            padding: 11px;
+            border: 1px solid #e8edfa;
+            border-radius: 17px;
+            background: #fafbffe8;
+            transition: .16s
+        }
+
+        .ticket:hover {
+            transform: translateY(-1px);
+            border-color: #d4e2ff;
+            box-shadow: 0 7px 18px #335da812
+        }
+
+        .thumb {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #e3efff, #ccdcfb);
+            color: #3973db
+        }
+
+        .thumb.printer {
+            background: linear-gradient(145deg, #eee9ff, #dfd7ff);
+            color: #745bd0
+        }
+
+        .thumb .icon {
+            width: 28px;
+            height: 28px;
+            stroke-width: 1.5
+        }
+
+        .ticket-main {
+            min-width: 0
+        }
+
+        .ticket-id {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #1b376e;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .copy {
+            display: inline-flex;
+            padding: 2px;
+            color: #7191d2;
+            background: none;
+            border: 0;
+            cursor: pointer
+        }
+
+        .copy .icon {
+            width: 13px;
+            height: 13px
+        }
+
+        .problem {
+            margin-top: 2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #405477;
+            font-size: 11px;
+            font-weight: 650
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            color: #8995ad;
+            font-size: 9px
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .meta .icon {
+            width: 12px;
+            height: 12px
+        }
+
+        .ticket-side {
+            display: grid;
+            justify-items: end;
+            align-self: stretch;
+            align-content: space-between;
+            gap: 6px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 9px;
+            border-radius: 99px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .badge:before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor
+        }
+
+        .working {
+            color: #326fe5;
+            background: #e8f0ff
+        }
+
+        .waiting {
+            color: #ce841e;
+            background: #fff2df
+        }
+
+        .done {
+            color: #239768;
+            background: #e4f7ee
+        }
+
+        .tech {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #7b89a3;
+            font-size: 9px;
+            white-space: nowrap
+        }
+
+        .tech-avatar {
+            width: 19px;
+            height: 19px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e1e9f8;
+            color: #5975a9;
+            font-size: 8px;
+            font-weight: 800
+        }
+
+        .empty {
+            display: none;
+            padding: 23px;
+            text-align: center;
+            color: #8492ab;
+            font-size: 11px
+        }
+
+        .empty .icon {
+            display: block;
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 7px;
+            color: #9aadd0
+        }
+
+        .panel-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 9px;
+            margin: 0 16px;
+            padding: 12px 0 15px;
+            border-top: 1px solid #edf0f8;
+            color: #8b97ae;
+            font-size: 9px
+        }
+
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .legend .icon {
+            width: 13px;
+            height: 13px;
+            color: #97a8ca
+        }
+
+        .link-btn {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #3d73dc;
+            font-size: 9px;
+            font-weight: 750;
+            cursor: pointer
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 2px 0;
+            color: #8390aa;
+            font-size: 9px
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .footer-logo .seal {
+            width: 22px;
+            height: 22px
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 13px
+        }
+
+        .footer a:hover {
+            color: var(--blue)
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 40;
+            bottom: 20px;
+            left: 50%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: calc(100vw - 26px);
+            padding: 11px 15px;
+            border: 1px solid #ffffffb0;
+            border-radius: 15px;
+            color: white;
+            background: #1e376e;
+            box-shadow: 0 12px 35px #132c6340;
+            font-size: 11px;
+            opacity: 0;
+            transform: translate(-50%, 14px);
+            pointer-events: none;
+            transition: .2s
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        .toast .icon {
+            color: #8bd8bc;
+            width: 17px;
+            height: 17px
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #4283ff55;
+            outline-offset: 2px
+        }
+
+        @media(max-width:1100px) {
+            .shell {
+                padding-inline: 25px
+            }
+
+            .brand {
+                min-width: 205px
+            }
+
+            .top {
+                gap: 12px
+            }
+
+            .nav a {
+                padding: 10px
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .tools {
+                width: 100%;
+                margin-left: 53px
+            }
+
+            .search {
+                width: min(230px, 38vw)
+            }
+
+            .art {
+                transform: scale(.88);
+                transform-origin: right center;
+                margin-left: -30px
+            }
+        }
+
+        @media(max-width:820px) {
+            .shell {
+                padding: 0 18px 40px
+            }
+
+            .top {
+                min-height: 70px;
+                gap: 9px
+            }
+
+            .brand {
+                min-width: 0;
+                margin-right: auto
+            }
+
+            .nav {
+                position: fixed;
+                z-index: 10;
+                left: 12px;
+                right: 12px;
+                bottom: 9px;
+                justify-content: space-around;
+                padding: 7px;
+                border: 1px solid #dce7fbe6;
+                border-radius: 19px;
+                background: #fffffff2;
+                box-shadow: 0 10px 34px #2345802e;
+                backdrop-filter: blur(18px)
+            }
+
+            .nav a {
+                flex: 1;
+                justify-content: center;
+                padding: 9px 5px;
+                font-size: 10px
+            }
+
+            .online {
+                display: none
+            }
+
+            .hero {
+                min-height: 200px;
+                padding: 24px 25px
+            }
+
+            .hero-copy {
+                max-width: 78%
+            }
+
+            .hero h1 {
+                font-size: 29px
+            }
+
+            .hero p {
+                font-size: 12px
+            }
+
+            .art {
+                position: absolute;
+                right: 4px;
+                bottom: 0;
+                width: 300px;
+                opacity: .72;
+                transform: scale(.8);
+                transform-origin: right bottom
+            }
+
+            .stats {
+                gap: 9px
+            }
+
+            .stat {
+                padding: 10px
+            }
+
+            .stat-icon {
+                width: 36px;
+                height: 36px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .footer {
+                padding-bottom: 48px
+            }
+        }
+
+        @media(max-width:560px) {
+            .shell {
+                padding: 0 12px 22px
+            }
+
+            .top {
+                min-height: 65px
+            }
+
+            .seal {
+                width: 41px;
+                height: 41px
+            }
+
+            .brand-name {
+                font-size: 16px
+            }
+
+            .caption {
+                font-size: 9px
+            }
+
+            .avatar {
+                width: 34px;
+                height: 34px
+            }
+
+            .nav {
+                left: 7px;
+                right: 7px;
+                bottom: 6px;
+                padding: 5px;
+                gap: 2px
+            }
+
+            .nav a {
+                flex-direction: column;
+                gap: 3px;
+                padding: 6px 3px;
+                border-radius: 12px;
+                font-size: 9px
+            }
+
+            .nav .icon {
+                width: 16px;
+                height: 16px
+            }
+
+            .hero {
+                min-height: 194px;
+                padding: 20px 17px;
+                margin: 2px 0 17px;
+                border-radius: 24px
+            }
+
+            .hero-copy {
+                max-width: 100%
+            }
+
+            .hero h1 {
+                max-width: 270px;
+                font-size: 24px
+            }
+
+            .hero p {
+                max-width: 270px;
+                font-size: 11px
+            }
+
+            .art {
+                right: -24px;
+                opacity: .31;
+                transform: scale(.7);
+                transform-origin: right bottom
+            }
+
+            .actions {
+                gap: 6px;
+                margin-top: 16px
+            }
+
+            .btn {
+                min-height: 39px;
+                padding: 8px 11px;
+                font-size: 10px
+            }
+
+            .intro {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px
+            }
+
+            .intro h2 {
+                font-size: 18px
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 7px
+            }
+
+            .stat {
+                min-height: 63px;
+                padding: 8px
+            }
+
+            .stat:last-child {
+                grid-column: 1/-1
+            }
+
+            .stat-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 11px
+            }
+
+            .stat-label {
+                font-size: 9px
+            }
+
+            .stat-value {
+                font-size: 15px
+            }
+
+            .stat-meta {
+                font-size: 8px
+            }
+
+            .panel {
+                border-radius: 21px
+            }
+
+            .panel-head {
+                padding: 16px 14px 12px;
+                gap: 9px
+            }
+
+            .symbol {
+                width: 38px;
+                height: 38px;
+                border-radius: 12px
+            }
+
+            .panel-title {
+                font-size: 14px
+            }
+
+            .panel-sub {
+                font-size: 9px
+            }
+
+            .form-body {
+                padding: 1px 14px 16px
+            }
+
+            .fields {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            .control,
+            .select {
+                min-height: 41px
+            }
+
+            .area {
+                min-height: 72px
+            }
+
+            .priority span {
+                font-size: 9px
+            }
+
+            .form-actions .btn {
+                flex: 1
+            }
+
+            .track-head {
+                align-items: flex-start;
+                flex-wrap: wrap
+            }
+
+            .tools {
+                width: 100%;
+                margin: 1px 0 0 47px
+            }
+
+            .search-wrap {
+                flex: 1
+            }
+
+            .search {
+                width: 100%
+            }
+
+            .filter-row {
+                padding-inline: 13px
+            }
+
+            .tickets {
+                padding-inline: 10px;
+                gap: 7px
+            }
+
+            .ticket {
+                grid-template-columns: 46px minmax(0, 1fr);
+                gap: 8px;
+                padding: 9px;
+                min-height: 94px
+            }
+
+            .thumb {
+                width: 46px;
+                height: 46px;
+                border-radius: 12px
+            }
+
+            .thumb .icon {
+                width: 24px;
+                height: 24px
+            }
+
+            .ticket-id,
+            .problem {
+                font-size: 10px
+            }
+
+            .meta {
+                font-size: 8px;
+                gap: 6px
+            }
+
+            .ticket-side {
+                grid-column: 2;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: -2px
+            }
+
+            .badge {
+                padding: 5px 7px;
+                font-size: 8px
+            }
+
+            .tech {
+                font-size: 8px
+            }
+
+            .tech-avatar {
+                width: 17px;
+                height: 17px
+            }
+
+            .panel-foot {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-inline: 12px
+            }
+
+            .footer {
+                align-items: flex-start;
+                flex-direction: column;
+                font-size: 8px
+            }
+
+            .footer-links {
+                gap: 10px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                scroll-behavior: auto !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"
+        aria-hidden="true">
+        <symbol id="home" viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1zM2 10 12 2l10 8" />
+        </symbol>
+        <symbol id="tool" viewBox="0 0 24 24">
+            <path d="M14.5 6.5a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.1-5.1a5 5 0 0 0 6.4-6.4l-3.2 3.2-3.1-3.1" />
+        </symbol>
+        <symbol id="search-i" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="7.3" />
+            <path d="m16.2 16.2 4.3 4.3" />
+        </symbol>
+        <symbol id="clip" viewBox="0 0 24 24">
+            <rect x="5" y="4" width="14" height="17" rx="2" />
+            <path d="M9 4.5h6a1.5 1.5 0 0 0-1.5-2h-3A1.5 1.5 0 0 0 9 4.5ZM9 10h6M9 14h6M9 18h3" />
+        </symbol>
+        <symbol id="monitor" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4M8 10h8M11 7h2" />
+        </symbol>
+        <symbol id="laptop" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="12" rx="1.5" />
+            <path d="M2 20h20l-2-4H4zM9 8h6" />
+        </symbol>
+        <symbol id="printer" viewBox="0 0 24 24">
+            <path
+                d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1" />
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6" />
+            <circle cx="12" cy="12" r="10" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="filter" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 17h16M8 4v6M16 14v6" />
+            <circle cx="8" cy="7" r="2" />
+            <circle cx="16" cy="17" r="2" />
+        </symbol>
+        <symbol id="upload" viewBox="0 0 24 24">
+            <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" />
+        </symbol>
+        <symbol id="info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 8h.01" />
+        </symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" />
+        </symbol>
+    </svg>
+    <div class="shell">
+        <header class="top">
+            <a class="brand" href="#home" aria-label="PC Care หน้าหลัก">
+                <svg class="seal" viewBox="0 0 64 64" role="img" aria-label="ตราโรงเรียนรูปเพชร">
+                    <circle cx="32" cy="32" r="28" fill="white" stroke="#69c8e9" stroke-width="3.5" />
+                    <circle cx="32" cy="32" r="23.3" fill="white" stroke="#20236f" stroke-width="2.8" />
+                    <path
+                        d="m14 26 8-7 10-2 10 2 8 7-18 23zM14 26l18 4 18-4M22 19l10 11 10-11M14 26l18 23 4-19M50 26 32 49l-4-19"
+                        fill="none" stroke="#20236f" stroke-width="1.6" stroke-linejoin="round" />
+                </svg>
+                <span><span class="brand-name">แจ้งซ่อมคอม</span><span class="caption">โรงเรียนรัตนราษฎร์บำรุง · PC
+                        CARE</span></span></a>
+            <nav class="nav" aria-label="เมนูหลัก"><a class="active" href="#home"><svg class="icon">
+                        <use href="#home" />
+                    </svg>หน้าหลัก</a><a href="#report"><svg class="icon">
+                        <use href="#plus" />
+                    </svg>แจ้งซ่อม</a><a href="#tracking"><svg class="icon">
+                        <use href="#search-i" />
+                    </svg>ติดตามสถานะ</a></nav>
+                <div class="top-right"><a class="admin-link" href="admin.html"><svg class="icon"><use href="#user" /></svg>เข้าสู่ระบบแอดมิน</a><span class="online"><i class="dot"></i>บริการช่วยเหลือด้าน IT</span><span
+                    class="avatar" aria-label="ผู้ใช้งานทั่วไป">PC</span></div>
+        </header>
+        <main id="main">
+            <section class="hero" id="home" aria-labelledby="hero-title">
+                <div class="hero-copy"><span class="eyebrow"><i
+                            class="glow"></i>บริการดูแลอุปกรณ์คอมพิวเตอร์ของโรงเรียน</span>
+                    <h1 id="hero-title">แจ้งซ่อมง่าย ติดตามได้ในที่เดียว</h1>
+                    <p>แจ้งปัญหาอุปกรณ์ไอที แล้วกลับมาตรวจสอบความคืบหน้าได้ทุกเมื่อ</p>
+                    <div class="actions"><a class="btn btn-white" href="#report"><svg class="icon">
+                                <use href="#plus" />
+                            </svg>เริ่มแจ้งซ่อม</a><a class="btn btn-glass" href="#tracking"><svg class="icon">
+                                <use href="#search-i" />
+                            </svg>ติดตามรายการ</a></div>
+                </div>
+                <div class="art" aria-hidden="true">
+                    <div class="orbit"></div>
+                    <div class="screen"></div>
+                    <div class="case"><i class="fan one"></i><i class="fan two"></i><i class="fan three"></i></div>
+                    <div class="base-glow"></div>
+                    <div class="art-note">✓ &nbsp;พร้อมช่วยดูแล</div>
+                </div>
+            </section>
+            <div class="intro">
+                <div>
+                    <h2>ศูนย์แจ้งซ่อมของฉัน</h2>
+                    <p>กรอกรายละเอียดปัญหา หรือค้นหารายการแจ้งซ่อม</p>
+                </div><span class="notice" id="service-status"><svg class="icon">
+                        <use href="#info" />
+                    </svg>กำลังตรวจสอบการเชื่อมต่อระบบ</span>
+            </div>
+            <div class="grid">
+                <section class="panel" id="report" aria-labelledby="report-title">
+                    <div class="panel-head"><span class="symbol"><svg class="icon">
+                                <use href="#plus" />
+                            </svg></span>
+                        <div>
+                            <h2 class="panel-title" id="report-title">แจ้งซ่อมอุปกรณ์</h2>
+                            <p class="panel-sub">แจ้งข้อมูลให้เจ้าหน้าที่ทราบถึงปัญหา</p>
+                        </div>
+                    </div>
+                    <form class="form-body" id="repair-form" novalidate>
+                        <div class="fields">
+                            <div class="field"><label for="reporter">ชื่อผู้แจ้ง<span class="req">*</span></label><input
+                                    class="control" id="reporter" name="reporter" placeholder="ชื่อและนามสกุล"
+                                    autocomplete="name" required></div>
+                            <div class="field"><label for="room">ห้องเรียน / แผนก<span
+                                        class="req">*</span></label><input class="control" id="room" name="room"
+                                    placeholder="เช่น ม.4/1 หรือ ห้องธุรการ" required></div>
+                            <div class="field"><label for="device">ประเภทอุปกรณ์<span
+                                        class="req">*</span></label><select class="select" id="device" name="device"
+                                    required>
+                                    <option value="" selected disabled>เลือกประเภทอุปกรณ์</option>
+                                    <option>คอมพิวเตอร์ตั้งโต๊ะ</option>
+                                    <option>โน้ตบุ๊ก</option>
+                                    <option>จอภาพ</option>
+                                    <option>เครื่องพิมพ์</option>
+                                    <option>อุปกรณ์เครือข่าย</option>
+                                    <option>อื่น ๆ</option>
+                                </select></div>
+                                <div class="field"><label for="contact">ช่องทางติดต่อ<span class="req">*</span></label><input class="control"
+                                    id="contact" name="contact" placeholder="เบอร์โทร หรืออีเมล (ใช้ติดตามสถานะ)" autocomplete="tel" minlength="3" required>
+                            </div>
+                            <div class="field full"><label for="problem">อาการที่พบ<span
+                                        class="req">*</span></label><input class="control" id="problem" name="problem"
+                                    placeholder="เช่น เปิดเครื่องไม่ติด, จอภาพไม่แสดงผล" required></div>
+                            <fieldset class="field full" style="border:0;padding:0;margin:0">
+                                <legend class="label">ระดับความเร่งด่วน</legend>
+                                <div class="priority"><label><input type="radio" name="priority" value="normal"
+                                            checked><span>ปกติ</span></label><label><input type="radio" name="priority"
+                                            value="soon"><span>เร่งด่วน</span></label><label><input type="radio"
+                                            name="priority" value="urgent"><span>เร่งด่วนมาก</span></label></div>
+                            </fieldset>
+                            <div class="field full"><label for="details">รายละเอียดเพิ่มเติม</label><textarea
+                                    class="area" id="details" name="details"
+                                    placeholder="อธิบายอาการเพิ่มเติม หรือแจ้งเวลาที่สะดวกให้ตรวจสอบ"></textarea></div>
+                                <div class="field full"><span class="label">แนบรูปภาพ <span
+                                    style="font-weight:400;color:#8a98b2">(สูงสุด 3 รูป, ไม่เกิน 5 MB ต่อรูป)</span></span><label class="upload" for="photos"><span
+                                    class="upload-icon"><svg class="icon"><use href="#upload" /></svg></span><span
+                                    class="upload-copy"><strong>เลือกภาพอุปกรณ์หรือปัญหาที่พบ</strong><small>JPG, PNG หรือ WEBP</small></span><input type="file" id="photos" accept="image/jpeg,image/png,image/webp" multiple></label><div class="files" id="files" aria-live="polite"></div></div>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-soft" type="reset">ล้างข้อมูล</button><button
+                                class="btn btn-primary" type="submit">ส่งข้อมูลแจ้งซ่อม<svg class="icon">
+                                    <use href="#search-i" />
+                                </svg></button></div>
+                    </form>
+                </section>
+                <section class="panel" id="tracking" aria-labelledby="tracking-title">
+                    <div class="panel-head track-head">
+                        <div class="track-title"><span class="symbol"><svg class="icon">
+                                    <use href="#clip" />
+                                </svg></span>
+                            <div>
+                                <h2 class="panel-title" id="tracking-title">ติดตามสถานะ</h2>
+                                <p class="panel-sub">กรอกเลขที่แจ้งและช่องทางติดต่อที่ใช้แจ้งซ่อม</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="tracking-form" class="form-body">
+                        <div class="fields">
+                            <div class="field"><label for="tracking-ticket">เลขที่แจ้งซ่อม<span class="req">*</span></label><input class="control" id="tracking-ticket" name="ticket" placeholder="เช่น PC-2569-00001" required></div>
+                            <div class="field"><label for="tracking-contact">ช่องทางติดต่อ<span class="req">*</span></label><input class="control" id="tracking-contact" name="contact" placeholder="เบอร์โทรหรืออีเมลที่ใช้แจ้ง" minlength="3" required></div>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit">ตรวจสอบสถานะ<svg class="icon"><use href="#search-i" /></svg></button></div>
+                    </form>
+                    <div class="tickets" id="tickets" aria-live="polite"></div>
+                    <div class="empty" id="empty">กรอกเลขที่แจ้งและช่องทางติดต่อเพื่อดูสถานะ</div>
+                    <div class="panel-foot"><span class="legend"><svg class="icon">
+                                <use href="#info" />
+                            </svg>ข้อมูลสถานะจะแสดงเมื่อเลขที่แจ้งและช่องทางติดต่อถูกต้อง</span></div>
+                </section>
+            </div>
+        </main>
+        <footer class="footer"><span class="footer-logo"><svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" fill="white" stroke="#69c8e9" stroke-width="3.5" />
+                    <circle cx="32" cy="32" r="23.3" fill="white" stroke="#20236f" stroke-width="2.8" />
+                    <path
+                        d="m14 26 8-7 10-2 10 2 8 7-18 23zM14 26l18 4 18-4M22 19l10 11 10-11M14 26l18 23 4-19M50 26 32 49l-4-19"
+                        fill="none" stroke="#20236f" stroke-width="1.6" />
+                </svg>PC Care · โรงเรียนรัตนราษฎร์บำรุง</span><span class="footer-links"><a
+                    href="#report">แจ้งซ่อม</a><a href="#tracking">ติดตามสถานะ</a><span>ระบบแจ้งซ่อมออนไลน์</span></span>
+        </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon">
+            <use href="#check" />
+        </svg><span id="toast-text"></span></div>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="supabase-config.js"></script>
+        <script>
+        (() => {
+            const form = document.querySelector("#repair-form"), trackingForm = document.querySelector("#tracking-form"), fileInput = document.querySelector("#photos"), filesBox = document.querySelector("#files"), tickets = document.querySelector("#tickets"), empty = document.querySelector("#empty"), toast = document.querySelector("#toast"), serviceStatus = document.querySelector("#service-status");
+            const supabase = window.pcCareSupabase;
+            let timer, chosen = [];
+            function say(message) { document.querySelector("#toast-text").textContent = message; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 3300) }
+            function renderFiles() {
+                filesBox.replaceChildren();
+                chosen.forEach((file, index) => {
+                    const chip = document.createElement("span"); chip.className = "file";
+                    chip.append(document.createTextNode(file.name + " · " + (file.size / 1048576).toFixed(1) + " MB"));
+                    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×";
+                    remove.setAttribute("aria-label", "นำรูป " + file.name + " ออก");
+                    remove.addEventListener("click", () => { chosen.splice(index, 1); renderFiles() });
+                    chip.append(remove); filesBox.append(chip);
+                });
+            }
+            fileInput.addEventListener("change", () => {
+                const incoming = [...fileInput.files], valid = incoming.filter(file => ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 5242880);
+                if (valid.length !== incoming.length) say("เลือกรูป JPG, PNG หรือ WEBP ขนาดไม่เกิน 5 MB ต่อรูป");
+                if (chosen.length + valid.length > 3) say("แนบรูปได้สูงสุด 3 รูป");
+                chosen = [...chosen, ...valid].slice(0, 3); fileInput.value = ""; renderFiles();
+            });
+            form.addEventListener("reset", () => { chosen = []; filesBox.replaceChildren() });
+            function renderTicket(row) {
+                const labels = { waiting: "รอรับเรื่อง", working: "กำลังดำเนินการ", done: "ซ่อมเสร็จแล้ว", cancelled: "ยกเลิก" };
+                const ticket = document.createElement("article");
+                ticket.className = "ticket";
+                const icon = row.device.includes("พิมพ์") ? "printer" : row.device.includes("โน้ตบุ๊ก") ? "laptop" : "monitor";
+                const thumb = document.createElement("div"); thumb.className = "thumb"; if (icon === "printer") thumb.classList.add("printer");
+                thumb.innerHTML = '<svg class="icon"><use href="#' + icon + '"/></svg>';
+                const main = document.createElement("div"); main.className = "ticket-main";
+                const id = document.createElement("div"); id.className = "ticket-id"; id.append(document.createTextNode(row.ticket_no + " "));
+                const copy = document.createElement("button"); copy.className = "copy"; copy.type = "button"; copy.dataset.copy = row.ticket_no; copy.setAttribute("aria-label", "คัดลอกเลข " + row.ticket_no); copy.innerHTML = '<svg class="icon"><use href="#copy"/></svg>'; id.append(copy);
+                const problem = document.createElement("div"); problem.className = "problem"; problem.textContent = row.symptom;
+                const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = "อัปเดตล่าสุด " + new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "short" }).format(new Date(row.updated_at));
+                main.append(id, problem, meta);
+                const side = document.createElement("div"); side.className = "ticket-side";
+                const badge = document.createElement("span"); badge.className = "badge " + row.status; badge.textContent = labels[row.status] || "ไม่ทราบสถานะ"; side.append(badge);
+                ticket.append(thumb, main, side); tickets.replaceChildren(ticket); empty.style.display = "none";
+            }
+            function showError(message) { tickets.replaceChildren(); empty.textContent = message; empty.style.display = "block" }
+            serviceStatus.lastChild.textContent = supabase ? "ระบบพร้อมรับแจ้งซ่อม" : "ยังไม่ได้ตั้งค่าการเชื่อมต่อระบบ";
+            if (!supabase) serviceStatus.style.background = "#fff0ed", serviceStatus.style.color = "#a54637";
+            form.addEventListener("submit", async e => {
+                e.preventDefault();
+                if (!form.reportValidity()) return;
+                if (!supabase) { say("ระบบยังไม่ได้ตั้งค่าเชื่อมต่อ กรุณาติดต่อผู้ดูแล"); return; }
+                const button = form.querySelector('[type="submit"]'); button.disabled = true;
+                try {
+                const attachmentPaths = [];
+                for (const file of chosen) {
+                    const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+                    const randomBytes = [...crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, "0")).join("");
+                    const randomId = crypto.randomUUID ? crypto.randomUUID() : randomBytes.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+                    const path = "incoming/" + randomId + "." + extension;
+                    const { error: uploadError } = await supabase.storage.from("pc-care-attachments").upload(path, file, { contentType: file.type, upsert: false });
+                    if (uploadError) { button.disabled = false; say("อัปโหลดรูปไม่สำเร็จ กรุณาตรวจสอบการตั้งค่า Storage"); return; }
+                    attachmentPaths.push(path);
+                }
+                const { data, error } = await supabase.rpc("submit_pc_care_request", {
+                    p_reporter_name: form.elements.reporter.value.trim(), p_room: form.elements.room.value.trim(),
+                    p_device: form.elements.device.value, p_contact: form.elements.contact.value.trim(),
+                    p_symptom: form.elements.problem.value.trim(), p_details: form.elements.details.value.trim(),
+                    p_priority: form.elements.priority.value, p_attachment_paths: attachmentPaths
+                });
+                button.disabled = false;
+                if (error || !data?.[0]?.ticket_no) { say("ส่งคำขอไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"); return; }
+                const ticketNo = data[0].ticket_no, contact = form.elements.contact.value.trim();
+                form.reset();
+                trackingForm.elements.ticket.value = ticketNo;
+                trackingForm.elements.contact.value = contact;
+                document.querySelector("#tracking").scrollIntoView({ behavior: "smooth", block: "start" });
+                say("รับแจ้งซ่อมแล้ว เลขที่ " + ticketNo + " · เก็บเลขนี้ไว้ติดตามสถานะ");
+                } catch { button.disabled = false; say("เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่"); }
+            });
+            trackingForm.addEventListener("submit", async e => {
+                e.preventDefault();
+                if (!trackingForm.reportValidity()) return;
+                if (!supabase) { showError("ยังไม่ได้ตั้งค่าการเชื่อมต่อระบบ กรุณาติดต่อผู้ดูแล"); return; }
+                const button = trackingForm.querySelector('[type="submit"]'); button.disabled = true;
+                try {
+                const { data, error } = await supabase.rpc("track_pc_care_request", {
+                    p_ticket_no: trackingForm.elements.ticket.value.trim(), p_contact: trackingForm.elements.contact.value.trim()
+                });
+                button.disabled = false;
+                if (error) { showError("ตรวจสอบสถานะไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"); return; }
+                if (!data?.length) { showError("ไม่พบรายการ กรุณาตรวจเลขที่แจ้งและช่องทางติดต่อ"); return; }
+                renderTicket(data[0]);
+                } catch { showError("เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่"); }
+                finally { button.disabled = false; }
+            });
+            document.addEventListener("click", async e => { const b = e.target.closest("[data-copy]"); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); say("คัดลอก " + b.dataset.copy + " แล้ว") } catch { say("เลขที่แจ้งซ่อม: " + b.dataset.copy) } });
+        })();
+    </script>
+</body>
+
+</html>
