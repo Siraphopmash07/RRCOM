@@ -1605,6 +1605,190 @@
                 transition: none !important
             }
         }
+
+        .intro-tools {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .theme-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border: 1px solid #d7e1f1;
+            border-radius: 12px;
+            background: #ffffffc7
+        }
+
+        .theme-switch button {
+            min-height: 30px;
+            padding: 5px 10px;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #536887;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .theme-switch button[aria-pressed="true"] {
+            background: #e4edff;
+            color: #174eaa;
+            box-shadow: 0 1px 3px #18325b24
+        }
+
+        @media(max-width:560px) {
+            .intro-tools {
+                width: 100%;
+                justify-content: space-between
+            }
+
+            .notice {
+                white-space: normal
+            }
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --ink: #edf3fc;
+            --muted: #b6c3d7;
+            --line: #394960;
+            --shadow: 0 14px 38px #00000055
+        }
+
+        html[data-theme="dark"] body {
+            color: var(--ink);
+            background: radial-gradient(ellipse 38rem 24rem at 0 8%, #1d3554, transparent 72%), radial-gradient(ellipse 34rem 25rem at 100% 38%, #19384a, transparent 70%), linear-gradient(145deg, #101722, #151e2b 60%, #101722)
+        }
+
+        html[data-theme="dark"] .caption,
+        html[data-theme="dark"] .nav a,
+        html[data-theme="dark"] .online,
+        html[data-theme="dark"] .intro p,
+        html[data-theme="dark"] .stat-label,
+        html[data-theme="dark"] .stat-meta,
+        html[data-theme="dark"] .panel-sub,
+        html[data-theme="dark"] .upload-copy small,
+        html[data-theme="dark"] .meta,
+        html[data-theme="dark"] .empty,
+        html[data-theme="dark"] .panel-foot {
+            color: #b7c5d9
+        }
+
+        html[data-theme="dark"] .nav a:hover,
+        html[data-theme="dark"] .nav a.active {
+            background: #233750;
+            color: #9dc2ff
+        }
+
+        html[data-theme="dark"] .admin-link,
+        html[data-theme="dark"] .online,
+        html[data-theme="dark"] .panel,
+        html[data-theme="dark"] .stat,
+        html[data-theme="dark"] .footer,
+        html[data-theme="dark"] .ticket,
+        html[data-theme="dark"] .file {
+            border-color: #35465d;
+            background: #1a2535;
+            color: #e5edf8
+        }
+
+        html[data-theme="dark"] .field label,
+        html[data-theme="dark"] .label,
+        html[data-theme="dark"] .panel-title,
+        html[data-theme="dark"] .stat-value,
+        html[data-theme="dark"] .ticket-id,
+        html[data-theme="dark"] .problem {
+            color: #edf3fc
+        }
+
+        html[data-theme="dark"] .control,
+        html[data-theme="dark"] .select,
+        html[data-theme="dark"] .area,
+        html[data-theme="dark"] .search {
+            border-color: #40536d;
+            background: #111b29;
+            color: #f0f5fc
+        }
+
+        html[data-theme="dark"] .control::placeholder,
+        html[data-theme="dark"] .area::placeholder,
+        html[data-theme="dark"] .search::placeholder {
+            color: #a7b5ca
+        }
+
+        html[data-theme="dark"] .control:focus,
+        html[data-theme="dark"] .select:focus,
+        html[data-theme="dark"] .area:focus,
+        html[data-theme="dark"] .search:focus {
+            border-color: #80aef8;
+            background: #172436;
+            box-shadow: 0 0 0 3px #6093ed38
+        }
+
+        html[data-theme="dark"] .priority span,
+        html[data-theme="dark"] .upload {
+            border-color: #40536d;
+            background: #1b293b;
+            color: #e4ecf7
+        }
+
+        html[data-theme="dark"] .upload-copy strong {
+            color: #edf3fc
+        }
+
+        html[data-theme="dark"] .upload-icon {
+            background: #263b58;
+            color: #a9c8ff
+        }
+
+        html[data-theme="dark"] .badge.working {
+            background: #203b5e;
+            color: #a9caff
+        }
+
+        html[data-theme="dark"] .badge.waiting {
+            background: #48351d;
+            color: #ffd28b
+        }
+
+        html[data-theme="dark"] .badge.done {
+            background: #1c4236;
+            color: #9ce5c5
+        }
+
+        html[data-theme="dark"] .theme-switch {
+            border-color: #3b4b62;
+            background: #141f2e
+        }
+
+        html[data-theme="dark"] .theme-switch button {
+            color: #c1ccdc
+        }
+
+        html[data-theme="dark"] .theme-switch button[aria-pressed="true"] {
+            background: #2b4568;
+            color: #ffffff
+        }
+
+        html[data-theme="dark"] .btn-soft,
+        html[data-theme="dark"] .link-btn,
+        html[data-theme="dark"] .copy {
+            border-color: #40536d;
+            background: #24354b;
+            color: #c1d5f7
+        }
+
+        html[data-theme="dark"] .notice {
+            border: 1px solid #68502b;
+            background: #342a1d;
+            color: #ffd28b
+        }
     </style>
 </head>
 
@@ -1716,9 +1900,9 @@
                 <div>
                     <h2>ศูนย์แจ้งซ่อมของฉัน</h2>
                     <p>กรอกรายละเอียดปัญหา หรือค้นหารายการแจ้งซ่อม</p>
-                </div><span class="notice" id="service-status"><svg class="icon">
+                </div><div class="intro-tools"><div class="theme-switch" role="group" aria-label="เลือกธีมสี"><button type="button" data-theme-choice="light" aria-pressed="true">สว่าง</button><button type="button" data-theme-choice="dark" aria-pressed="false">มืด</button></div><span class="notice" id="service-status"><svg class="icon">
                         <use href="#info" />
-                    </svg>กำลังตรวจสอบการเชื่อมต่อระบบ</span>
+                    </svg>กำลังตรวจสอบการเชื่อมต่อระบบ</span></div>
             </div>
             <div class="grid">
                 <section class="panel" id="report" aria-labelledby="report-title">
@@ -1819,6 +2003,20 @@
         <script src="supabase-config.js"></script>
         <script>
         (() => {
+            const themeKey = "pc-care-theme";
+            function applyTheme(theme) {
+                const selected = theme === "dark" ? "dark" : "light";
+                document.documentElement.dataset.theme = selected;
+                document.querySelectorAll("[data-theme-choice]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === selected)));
+                document.querySelector('meta[name="theme-color"]').content = selected === "dark" ? "#101722" : "#f2f6ff";
+            }
+            try { applyTheme(localStorage.getItem(themeKey) || "light"); } catch { applyTheme("light"); }
+            document.addEventListener("click", event => {
+                const button = event.target.closest("[data-theme-choice]");
+                if (!button) return;
+                applyTheme(button.dataset.themeChoice);
+                try { localStorage.setItem(themeKey, button.dataset.themeChoice); } catch { }
+            });
             const form = document.querySelector("#repair-form"), trackingForm = document.querySelector("#tracking-form"), fileInput = document.querySelector("#photos"), filesBox = document.querySelector("#files"), tickets = document.querySelector("#tickets"), empty = document.querySelector("#empty"), toast = document.querySelector("#toast"), serviceStatus = document.querySelector("#service-status");
             const supabase = window.pcCareSupabase;
             let timer, chosen = [];
